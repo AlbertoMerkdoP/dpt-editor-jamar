@@ -7,3 +7,14 @@ Nuevos DPT/**
 !Nuevos DPT/.gitkeep
 !Nuevos DPT/**/.gitkeep
 
+# PyInstaller (empaquetado del ejecutable)
+dist/
+build/
+*.spec
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+

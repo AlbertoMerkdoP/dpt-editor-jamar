@@ -5,6 +5,7 @@ import gc
 import re
 import shutil
 import sys
+import os
 import time
 from datetime import timedelta
 from dataclasses import dataclass, asdict
@@ -17,7 +18,11 @@ import pywintypes
 import win32com.client as win32
 
 
-BASE_DIR = Path(__file__).resolve().parent
+# Use the current working directory so the executable finds the
+# folders placed alongside the binary ("DPT a modificar", "Nuevos DPT").
+# When running from source, this also respects the directory the user
+# runs the script from.
+BASE_DIR = Path.cwd()
 INPUT_DIR = BASE_DIR / "DPT a modificar"
 OUTPUT_DIR = BASE_DIR / "Nuevos DPT"
 LOG_FILE = BASE_DIR / "log_transaccional_dpt.csv"
@@ -612,3 +617,15 @@ if __name__ == "__main__":
         elapsed_time = time.time() - start_time
         formatted_time = timedelta(seconds=int(elapsed_time))
         print(f"\n[INFO] Tiempo total de ejecución: {formatted_time}\n")
+
+        # Mantener la consola abierta cuando el usuario ejecuta el .exe por doble clic.
+        # - Si la variable de entorno `DPT_EDITOR_PAUSE` está definida (1/true), siempre pausa.
+        # - Si se ejecuta como binario congelado (PyInstaller) y no hay TTY (doble clic), pausa.
+        try:
+            pause_env = os.environ.get("DPT_EDITOR_PAUSE", "")
+            if pause_env.lower() in ("1", "true", "yes"):
+                input("Presiona Enter para salir...")
+            elif getattr(sys, "frozen", False) and not sys.stdin.isatty():
+                input("Presiona Enter para salir...")
+        except Exception:
+            pass
