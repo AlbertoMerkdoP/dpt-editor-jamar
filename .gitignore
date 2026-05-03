@@ -1,0 +1,9 @@
+log_transaccional_dpt.csv
+.venv/
+DPT a modificar/**
+!DPT a modificar/.gitkeep
+!DPT a modificar/**/.gitkeep
+Nuevos DPT/**
+!Nuevos DPT/.gitkeep
+!Nuevos DPT/**/.gitkeep
+
